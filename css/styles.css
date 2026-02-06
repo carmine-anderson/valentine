@@ -1,0 +1,521 @@
+/* ============================================
+   Valentine's Day Website - Styles
+   ============================================ */
+
+/* CUSTOMIZE: Change these colors to match your theme */
+:root {
+    --primary-pink: #FF69B4;
+    --light-pink: #FFB6C1;
+    --primary-red: #FF0000;
+    --crimson: #DC143C;
+    --white: #FFFFFF;
+    --text-dark: #333333;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --gradient-bg: linear-gradient(135deg, #FFB6C1, #FFFFFF);
+}
+
+/* ============================================
+   CSS Reset & Base Styles
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--gradient-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+
+h1, h2 {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+}
+
+/* ============================================
+   Main Container
+   ============================================ */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    animation: fadeIn 1s ease-in;
+}
+
+/* ============================================
+   Hero Section
+   ============================================ */
+
+.hero-section {
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-bottom: 3rem;
+    animation: slideDown 1s ease-out;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    color: var(--crimson);
+    margin-bottom: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   Gallery Section
+   ============================================ */
+
+.gallery-section {
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary-pink);
+    margin-bottom: 2rem;
+}
+
+.gif-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.gif-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.8s ease-out backwards;
+}
+
+.gif-item:nth-child(1) { animation-delay: 0.1s; }
+.gif-item:nth-child(2) { animation-delay: 0.2s; }
+.gif-item:nth-child(3) { animation-delay: 0.3s; }
+.gif-item:nth-child(4) { animation-delay: 0.4s; }
+.gif-item:nth-child(5) { animation-delay: 0.5s; }
+.gif-item:nth-child(6) { animation-delay: 0.6s; }
+
+.gif-item:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.3);
+}
+
+.gif-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 1 / 1;
+}
+
+/* ============================================
+   Question Section
+   ============================================ */
+
+.question-section {
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-bottom: 3rem;
+}
+
+.question-text {
+    font-size: 2.5rem;
+    color: var(--crimson);
+    margin-bottom: 3rem;
+    animation: bounceIn 1s ease-out;
+}
+
+/* ============================================
+   Button Container & Buttons
+   ============================================ */
+
+.button-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    min-height: 300px;
+    flex-wrap: nowrap;
+    padding: 2rem;
+}
+
+.btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 1rem 3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:focus {
+    outline: 3px solid var(--primary-pink);
+    outline-offset: 3px;
+}
+
+/* Yes Button */
+.btn-yes {
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: var(--white);
+    font-size: 2rem;
+    padding: 1.5rem 4rem;
+    animation: scaleIn 0.8s ease-out;
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+    animation: wiggle 0.5s ease-in-out;
+}
+
+.btn-yes:active {
+    transform: scale(0.95);
+}
+
+/* No Button */
+.btn-no {
+    position: relative;
+    background: linear-gradient(135deg, #cccccc, #999999);
+    color: var(--white);
+    font-size: 1.2rem;
+    padding: 0.8rem 2rem;
+    transition: all 0.3s ease;
+    animation: scaleIn 0.8s ease-out 0.2s backwards;
+}
+
+.btn-no.moving {
+    position: fixed;
+    z-index: 1000;
+}
+
+.btn-no:hover {
+    background: linear-gradient(135deg, #999999, #666666);
+}
+
+/* ============================================
+   Success Section
+   ============================================ */
+
+.success-section {
+    text-align: center;
+    padding: 3rem 1rem;
+    animation: zoomIn 0.8s ease-out;
+}
+
+.success-title {
+    font-size: 3rem;
+    color: var(--crimson);
+    margin-bottom: 1.5rem;
+    animation: bounceIn 1s ease-out;
+}
+
+.success-message {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    font-weight: 300;
+}
+
+/* ============================================
+   Heart Rain Container
+   ============================================ */
+
+#heart-rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: fall linear forwards;
+    opacity: 0.8;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* ============================================
+   CSS Keyframe Animations
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(0deg) scale(1.1);
+    }
+    25% {
+        transform: rotate(-5deg) scale(1.1);
+    }
+    75% {
+        transform: rotate(5deg) scale(1.1);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Responsive Design - Tablet
+   ============================================ */
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.4rem;
+    }
+    
+    .gif-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    .question-text {
+        font-size: 3rem;
+    }
+    
+    .button-container {
+        gap: 3rem;
+    }
+}
+
+/* ============================================
+   Responsive Design - Desktop
+   ============================================ */
+
+@media (min-width: 1024px) {
+    .container {
+        padding: 3rem 2rem;
+    }
+    
+    .hero-title {
+        font-size: 4rem;
+    }
+    
+    .gif-gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+    }
+    
+    .question-text {
+        font-size: 3.5rem;
+    }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .hero-title {
+        animation: none;
+    }
+    
+    .btn-yes:hover {
+        animation: none;
+    }
+}
+
+/* ============================================
+   Mobile Optimization
+   ============================================ */
+
+@media (max-width: 767px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .question-text {
+        font-size: 1.8rem;
+    }
+    
+    .btn-yes {
+        font-size: 1.5rem;
+        padding: 1rem 2.5rem;
+    }
+    
+    .btn-no {
+        font-size: 1rem;
+        padding: 0.6rem 1.5rem;
+    }
+    
+    .button-container {
+        min-height: 150px;
+        gap: 1.5rem;
+    }
+    
+    .success-title {
+        font-size: 2rem;
+    }
+    
+    .success-message {
+        font-size: 1.2rem;
+    }
+    
+    .gif-gallery {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    #heart-rain-container,
+    .btn-no {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+    }
+}
